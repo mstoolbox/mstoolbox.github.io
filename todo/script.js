@@ -101,8 +101,10 @@ function editItem(what) {
   if (value.indexOf('\u200D') > 0) {
 	isdone = -1;
 	value.replaceAll('\u200D','');
+	console.log(value + "*");
   }
   document.getElementById("inp").value = value;
+console.log(editing);
   editing = what * isdone;
 }
 
