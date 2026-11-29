@@ -60,16 +60,20 @@ function delDone() {
 
 function addItem() {
   let thetask = document.getElementById("inp").value;
+  thetask = thetask.replaceAll('\u200D','');
   let thekey = 0;
   if (thetask.length > 0) {
-	if (editing > 0) {
-	  thekey = editing;
+	if (editing != 0) {
+	  if (editing < 0) {
+        thetask = thetask + '\u200D';
+	  }
+	  thekey = Math.abs(editing);
       localStorage.removeItem(thekey);
 	}
 	else {
 	  thekey = Date.now();
 	}
-    localStorage.setItem(thekey,document.getElementById("inp").value);
+    localStorage.setItem(thekey,thetask);
 	document.getElementById("inp").value = "";
 	editing = 0;
     displayItems();
@@ -86,6 +90,7 @@ function deleteItem(what) {
 }
 
 function editItem(what) {
+  let isdone = 1;
   if (editing > 0) {
 	editing = 0;
     document.getElementById("inp").value = "";
@@ -93,8 +98,11 @@ function editItem(what) {
   }
   what = what.replace(/[^0-9]/g,"");
   let value = localStorage.getItem(what);
+  if (value.indexOf('\u200D') > 0) {
+	isdone = -1;
+  }
   document.getElementById("inp").value = value;
-  editing = what;
+  editing = what * isdone;
 }
 
 function restoreItems() {
