@@ -96,17 +96,13 @@ function editItem(what) {
 	return
   }
   what = what.replace(/[^0-9]/g,"");
-  let value = localStorage.getItem(what);
-  if (value.indexOf('\u200D') > 0) {
+  let theval = localStorage.getItem(what);
+  if (theval.indexOf('\u200D') > 0) {
 	isdone = -1;
-		console.log(value + " " + value.indexOf('\u200D'));
-	value = value.replace(/[\u{0080}-\u{FFFF}]/gu,'');
-	  		console.log(value + " * " + value.indexOf('\u200D'));
-	
+	theval = theval.replaceAll("\u200D","");
   }
-  document.getElementById("inp").value = value;
+  document.getElementById("inp").value = theval;
   editing = what * isdone;
-	console.log(editing);
 }
 
 function restoreItems() {
