@@ -100,6 +100,7 @@ function editItem(what) {
   let value = localStorage.getItem(what);
   if (value.indexOf('\u200D') > 0) {
 	isdone = -1;
+	value.replaceAll('\u200D','');
   }
   document.getElementById("inp").value = value;
   editing = what * isdone;
