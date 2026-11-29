@@ -60,7 +60,6 @@ function delDone() {
 
 function addItem() {
   let thetask = document.getElementById("inp").value;
-  thetask = thetask.replaceAll('\u200D','');
   let thekey = 0;
   if (thetask.length > 0) {
 	if (editing != 0) {
@@ -101,7 +100,7 @@ function editItem(what) {
   if (value.indexOf('\u200D') > 0) {
 	isdone = -1;
 		console.log(value + " " + value.indexOf('\u200D'));
-	value.replaceAll(/\u200D/g,'');
+	value.replaceAll(/\u200D/gu,'');
 	  		console.log(value + " * " + value.indexOf('\u200D'));
 	
   }
