@@ -91,7 +91,7 @@ function deleteItem(what) {
 
 function editItem(what) {
   let isdone = 1;
-  if (editing > 0) {
+  if (editing != 0) {
 	editing = 0;
     document.getElementById("inp").value = "";
 	return
