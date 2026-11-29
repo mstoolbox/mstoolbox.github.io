@@ -100,13 +100,14 @@ function editItem(what) {
   let value = localStorage.getItem(what);
   if (value.indexOf('\u200D') > 0) {
 	isdone = -1;
-		console.log(value + "?");
+		console.log(value + " " + value.indexOf('\u200D');
 	value.replaceAll(/\u200D/g,'');
-	console.log(value + "*");
+	  		console.log(value + " * " + value.indexOf('\u200D');
+	
   }
   document.getElementById("inp").value = value;
-console.log(editing);
   editing = what * isdone;
+	console.log(editing);
 }
 
 function restoreItems() {
