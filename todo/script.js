@@ -100,7 +100,7 @@ function editItem(what) {
   if (value.indexOf('\u200D') > 0) {
 	isdone = -1;
 		console.log(value + " " + value.indexOf('\u200D'));
-	value.replace(/[\u{0080}-\u{FFFF}]/gu,'');
+	value = value.replace(/[\u{0080}-\u{FFFF}]/gu,'');
 	  		console.log(value + " * " + value.indexOf('\u200D'));
 	
   }
